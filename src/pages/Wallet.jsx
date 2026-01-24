@@ -552,7 +552,7 @@ function Wallet() {
   }
 
   return (
-    <div className="mx-auto space-y-6">
+    <div className="mx-auto space-y-4">
       {/* Balance Card */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -639,14 +639,14 @@ function Wallet() {
               <motion.div
                 key={pkg.id}
                 whileHover={{ scale: 1.02 }}
-                className={`relative p-5 rounded-xl border transition-all ${
+                className={`relative p-3 rounded-xl border transition-all ${
                   pkg.bonus_percent > 0
                     ? 'bg-gradient-to-br from-accent/10 to-dark-700 border-accent/30'
                     : 'bg-dark-700 border-dark-600'
                 }`}
               >
                 {pkg.bonus_percent > 0 && (
-                  <div className="absolute -top-2 -right-2 px-2 py-1 bg-accent text-dark-900 text-xs font-bold rounded-full">
+                  <div className="absolute -top-2 -right-2 px-2 py-1 bg-accent/40 text-white text-[7px] font-bold rounded-full border border-accent">
                     +{pkg.bonus_percent}% BONUS
                   </div>
                 )}
@@ -982,7 +982,7 @@ function Wallet() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="space-y-6"
+            className="space-y-4"
           >
             {/* Date Range Selector */}
             <div className="flex items-center justify-between">
@@ -1110,7 +1110,7 @@ function Wallet() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="space-y-6"
+            className="space-y-4"
           >
             {/* Tier Progress */}
             <div className="bg-gradient-to-br from-dark-700 to-dark-800 rounded-xl border border-dark-600 p-6">

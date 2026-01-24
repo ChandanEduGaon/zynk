@@ -31,7 +31,7 @@ const rules = [
       'Near Match (6 digits): Share 10% of pool',
       'Near matches are numbers with same first 6 digits',
       'Example: If 8494849 wins, 8494840-8494848 are near matches',
-      'Platform fee: 50% of pool',
+      'Platform fee: 10% of pool',
     ],
   },
   {
@@ -41,7 +41,7 @@ const rules = [
       'Winnings are credited instantly',
       'Minimum withdrawal: 500 coins',
       'Withdrawals processed within 24-48 hours',
-      'Platform fee: 50% of pool (covers operations)',
+      'Platform fee: 10% of pool (covers operations)',
     ],
   },
 ];

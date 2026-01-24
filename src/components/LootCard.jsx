@@ -10,6 +10,8 @@ import {
   FiAward,
 } from "react-icons/fi";
 import { GiTwoCoins } from "react-icons/gi";
+import { BiCoin, BiDollar } from "react-icons/bi";
+import { FaCoins } from "react-icons/fa";
 
 // Radial Progress Chart Component
 function RadialChart({ percentage, size = 60, strokeWidth = 5 }) {
@@ -50,7 +52,9 @@ function RadialChart({ percentage, size = 60, strokeWidth = 5 }) {
         </defs>
       </svg>
       <div className="absolute inset-0 flex items-center justify-center">
-        <span className="text-xs font-bold text-white">{percentage.toFixed(1)}%</span>
+        <span className="text-xs font-bold text-white">
+          {percentage.toFixed(1)}%
+        </span>
       </div>
     </div>
   );
@@ -74,9 +78,8 @@ function LootCard({
   const navigate = useNavigate();
 
   // Calculate win chance based on votes (simplified formula)
-  const winChance = totalPoolVotes > 0
-    ? Math.min(((votes / totalPoolVotes) * 100), 99.9)
-    : 0.01;
+  const winChance =
+    totalPoolVotes > 0 ? Math.min((votes / totalPoolVotes) * 100, 99.9) : 0.01;
 
   const formatNumber = (num) => {
     return num.toString().padStart(7, "0").split("").join(" ");
@@ -101,6 +104,10 @@ function LootCard({
     e.stopPropagation();
     onVote?.(number);
   };
+  const handleCashout = (e) => {
+    e.stopPropagation();
+    console.log("Cashout - " + number);
+  };
 
   return (
     <motion.div
@@ -108,7 +115,7 @@ function LootCard({
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.05 }}
-      className="group relative bg-dark-700 border border-dark-800 rounded-xl p-4 cursor-pointer hover:border-accent/30 transition-all duration-300 hover:shadow-glow-sm"
+      className="group relative bg-dark-700 border border-dark-800 rounded-xl p-4 cursor-pointer hover:translate-y-1 transition-all duration-300"
     >
       {/* Badges */}
       <div className="absolute top-3 right-3 z-10 flex gap-1.5">
@@ -125,43 +132,46 @@ function LootCard({
       </div>
 
       {/* Number Display */}
-      <div className="relative mb-4 py-4 px-3 rounded-lg bg-dark-800/80 border border-dark-600/50">
-        <p className="text-center font-bold text-xl md:text-2xl tracking-[0.25em] text-white">
-          {formatNumber(number)}
-        </p>
-
+      <div className="flex justify-between items-center mb-4 py-4 px-3 rounded-lg bg-dark-800/80 border border-dark-600/50">
         {/* Trend indicator */}
         {trend !== 0 && (
-          <div className={`absolute top-2 left-2 flex items-center gap-0.5 text-[10px] font-medium ${
-            trend > 0 ? "text-emerald-light" : "text-rose-light"
-          }`}>
-            {trend > 0 ? <FiTrendingUp className="w-3 h-3" /> : <FiTrendingDown className="w-3 h-3" />}
-            {trend > 0 ? "+" : ""}{trend}%
+          <div
+            className={`flex items-center gap-0.5 text-[10px] font-medium ${
+              trend > 0 ? "text-emerald-light" : "text-rose-light"
+            }`}
+          >
+            {trend > 0 ? (
+              <FiTrendingUp className="w-3 h-3" />
+            ) : (
+              <FiTrendingDown className="w-3 h-3" />
+            )}
+            {trend > 0 ? "+" : ""}
+            {trend}%
           </div>
         )}
+        <p className="text-end font-bold text-xl md:text-2xl tracking-[0.25em] text-white">
+          {formatNumber(number)}
+        </p>
       </div>
 
       {/* Stats Section with Radial Chart */}
       <div className="flex items-center gap-3 mb-4">
-        {/* Radial Win Chance */}
-        <div className="flex-shrink-0">
-          <RadialChart percentage={winChance} size={56} strokeWidth={4} />
-        </div>
-
         {/* Stats Grid */}
         <div className="flex-1 grid grid-cols-2 gap-2">
           {/* Votes */}
           <div className="flex items-center gap-1.5 p-2 rounded-lg bg-dark-800/50">
-            <FiThumbsUp className="w-3.5 h-3.5 text-accent" />
+            <FiThumbsUp className="w-4 h-4 text-accent" />
             <div>
-              <p className="text-white font-bold text-xs">{formatVotes(votes)}</p>
+              <p className="text-white font-bold text-xs">
+                {formatVotes(votes)}
+              </p>
               <p className="text-gray-500 text-[9px]">votes</p>
             </div>
           </div>
 
           {/* Price */}
           <div className="flex items-center gap-1.5 p-2 rounded-lg bg-dark-800/50">
-            <FiDollarSign className="w-3.5 h-3.5 text-gold-light" />
+            <FiDollarSign className="w-4 h-4 text-gold-light" />
             <div>
               <p className="text-white font-bold text-xs">{price} Z</p>
               <p className="text-gray-500 text-[9px]">price</p>
@@ -170,36 +180,44 @@ function LootCard({
 
           {/* Win Chance */}
           <div className="flex items-center gap-1.5 p-2 rounded-lg bg-dark-800/50">
-            <FiTarget className="w-3.5 h-3.5 text-purple-light" />
+            <FiTarget className="w-4 h-4 text-purple-light" />
             <div>
-              <p className="text-white font-bold text-xs">{winChance.toFixed(2)}%</p>
+              <p className="text-white font-bold text-xs">
+                {winChance.toFixed(2)}%
+              </p>
               <p className="text-gray-500 text-[9px]">chance</p>
             </div>
           </div>
 
           {/* Times Won */}
           <div className="flex items-center gap-1.5 p-2 rounded-lg bg-dark-800/50">
-            <FiAward className="w-3.5 h-3.5 text-emerald-light" />
+            <FiAward className="w-4 h-4 text-emerald-light" />
             <div>
               <p className="text-white font-bold text-xs">{timesWon}</p>
               <p className="text-gray-500 text-[9px]">wins</p>
             </div>
           </div>
         </div>
+        {/* Radial Win Chance */}
+        <div className="flex-shrink-0">
+          <RadialChart percentage={winChance} size={56} strokeWidth={4} />
+        </div>
       </div>
 
       {/* Owner Section */}
-      {owner && (
-        <div className="flex items-center gap-2 mb-3 p-2 rounded-lg bg-dark-800/30 border border-dark-600/30">
+      {/* {owner && (
+        <div className="flex items-center gap-2 mb-3 p-4 rounded-lg bg-dark-800/30 border border-dark-600/30">
           <div className="w-7 h-7 rounded-full bg-gradient-to-br from-accent/30 to-purple/30 flex items-center justify-center">
             <FiUser className="w-3.5 h-3.5 text-accent" />
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-gray-300 text-xs font-medium truncate">{owner}</p>
+            <p className="text-gray-300 text-xs font-medium truncate">
+              {owner}
+            </p>
             <p className="text-gray-600 text-[9px]">Owner</p>
           </div>
         </div>
-      )}
+      )} */}
 
       {/* Action Buttons */}
       <div className="flex gap-2">
@@ -222,11 +240,11 @@ function LootCard({
           </>
         ) : isOwned ? (
           <button
-            onClick={handleVote}
-            className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-lg bg-accent/10 text-accent font-semibold text-sm hover:bg-accent/20 border border-accent/30 transition-colors"
+            onClick={handleCashout}
+            className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-lg bg-accent text-black font-semibold text-sm hover:bg-accent-600 border border-accent-600 transition-colors"
           >
-            <FiThumbsUp className="w-4 h-4" />
-            <span>Boost with Vote</span>
+            <FaCoins className="w-4 h-4" />
+            <span>Cashout</span>
           </button>
         ) : (
           <>
@@ -235,14 +253,14 @@ function LootCard({
                 e.stopPropagation();
                 navigate(`/number/${number}`);
               }}
-              className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-lg bg-purple/20 text-purple-light font-semibold text-sm hover:bg-purple/30 border border-purple/30 transition-colors"
+              className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-lg bg-accent text-black font-semibold text-sm hover:bg-accent-600 border border-accent-600 transition-colors"
             >
               <FiDollarSign className="w-4 h-4" />
               <span>Make Offer</span>
             </button>
             <button
               onClick={handleVote}
-              className="flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-dark-600 text-white font-medium text-sm hover:bg-dark-500 border border-dark-500 transition-colors"
+              className="flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-md bg-dark-600 text-white font-medium text-sm hover:bg-dark-500 border border-dark-500 transition-colors"
             >
               <FiThumbsUp className="w-4 h-4" />
             </button>

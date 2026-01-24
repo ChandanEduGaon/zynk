@@ -75,20 +75,32 @@ function StatCard({ icon: Icon, label, value, subValue, color = "accent", trend 
 
   return (
     <div className="p-3 rounded-xl bg-dark-700 border border-dark-600">
-      <div className="flex items-start justify-between mb-2">
-        <div className={`w-8 h-8 rounded-lg ${colorClasses[color]} flex items-center justify-center`}>
+      <div className="flex items-center justify-between mb-2">
+        <div
+          className={`w-8 h-8 rounded-lg ${colorClasses[color]} flex items-center justify-center`}
+        >
           <Icon className="w-4 h-4" />
         </div>
-        {trend !== undefined && (
-          <span className={`text-xs font-medium flex items-center gap-0.5 ${trend >= 0 ? 'text-emerald-light' : 'text-rose-light'}`}>
-            {trend >= 0 ? <FiTrendingUp className="w-3 h-3" /> : <FiTrendingDown className="w-3 h-3" />}
-            {trend > 0 ? '+' : ''}{trend}%
-          </span>
-        )}
+
+        <p className="text-white font-bold text-lg">{value}</p>
       </div>
-      <p className="text-white font-bold text-lg">{value}</p>
+      {trend !== undefined && (
+        <span
+          className={`text-xs font-medium flex items-center gap-0.5 ${trend >= 0 ? "text-emerald-light" : "text-rose-light"}`}
+        >
+          {trend >= 0 ? (
+            <FiTrendingUp className="w-3 h-3" />
+          ) : (
+            <FiTrendingDown className="w-3 h-3" />
+          )}
+          {trend > 0 ? "+" : ""}
+          {trend}%
+        </span>
+      )}
       <p className="text-gray-500 text-xs">{label}</p>
-      {subValue && <p className="text-gray-600 text-[10px] mt-0.5">{subValue}</p>}
+      {subValue && (
+        <p className="text-gray-600 text-[10px] mt-0.5">{subValue}</p>
+      )}
     </div>
   );
 }
@@ -407,18 +419,32 @@ function NumberDetail() {
               {formatNumber(numberData?.number)}
             </p>
             <div className="flex items-center justify-center gap-4 text-sm">
-              <span className="text-gray-400">Created {numberData?.createdAt}</span>
+              <span className="text-gray-400">
+                Created {numberData?.createdAt}
+              </span>
               <span className="text-gray-600">•</span>
-              <span className={`font-medium flex items-center gap-1 ${(numberData?.trend || 0) >= 0 ? 'text-emerald-light' : 'text-rose-light'}`}>
-                {(numberData?.trend || 0) >= 0 ? <FiTrendingUp /> : <FiTrendingDown />}
-                {(numberData?.trend || 0) > 0 ? '+' : ''}{numberData?.trend || 0}% today
+              <span
+                className={`font-medium flex items-center gap-1 ${(numberData?.trend || 0) >= 0 ? "text-emerald-light" : "text-rose-light"}`}
+              >
+                {(numberData?.trend || 0) >= 0 ? (
+                  <FiTrendingUp />
+                ) : (
+                  <FiTrendingDown />
+                )}
+                {(numberData?.trend || 0) > 0 ? "+" : ""}
+                {numberData?.trend || 0}% today
               </span>
             </div>
           </div>
 
           {/* Win Chance & Quick Stats */}
           <div className="flex flex-col sm:flex-row items-center gap-6 justify-center">
-            <RadialChart percentage={winChance} size={100} strokeWidth={8} label="Win Chance" />
+            <RadialChart
+              percentage={winChance}
+              size={100}
+              strokeWidth={8}
+              label="Win Chance"
+            />
           </div>
         </div>
 
@@ -426,25 +452,64 @@ function NumberDetail() {
         {numberData?.priceHistory?.length > 0 && (
           <div className="p-4 border-t border-dark-600">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-gray-400 text-sm font-medium">Price & Vote Trend (30 days)</span>
+              <span className="text-gray-400 text-sm font-medium">
+                Price & Vote Trend (30 days)
+              </span>
             </div>
             <div className="h-40">
               <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={numberData.priceHistory} margin={{ top: 5, right: 5, left: 5, bottom: 5 }}>
+                <AreaChart
+                  data={numberData.priceHistory}
+                  margin={{ top: 5, right: 5, left: 5, bottom: 5 }}
+                >
                   <defs>
-                    <linearGradient id="priceGradient" x1="0" y1="0" x2="0" y2="1">
+                    <linearGradient
+                      id="priceGradient"
+                      x1="0"
+                      y1="0"
+                      x2="0"
+                      y2="1"
+                    >
                       <stop offset="5%" stopColor="#22c55e" stopOpacity={0.4} />
                       <stop offset="95%" stopColor="#22c55e" stopOpacity={0} />
                     </linearGradient>
                   </defs>
-                  <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{ fill: '#6b7280', fontSize: 10 }} interval="preserveStartEnd" />
-                  <YAxis hide domain={['dataMin - 1', 'dataMax + 1']} />
-                  <Tooltip
-                    contentStyle={{ backgroundColor: '#1d2b3a', border: '1px solid #2b3f4e', borderRadius: '8px', color: '#fff' }}
-                    formatter={(value, name) => [name === 'price' ? `${value} Z` : value, name === 'price' ? 'Price' : 'Votes']}
+                  <XAxis
+                    dataKey="date"
+                    axisLine={false}
+                    tickLine={false}
+                    tick={{ fill: "#6b7280", fontSize: 10 }}
+                    interval="preserveStartEnd"
                   />
-                  <Area type="monotone" dataKey="price" stroke="#22c55e" strokeWidth={2} fill="url(#priceGradient)" dot={false} />
-                  <Line type="monotone" dataKey="votes" stroke="#8b5cf6" strokeWidth={1.5} dot={false} strokeDasharray="5 5" />
+                  <YAxis hide domain={["dataMin - 1", "dataMax + 1"]} />
+                  <Tooltip
+                    contentStyle={{
+                      backgroundColor: "#1d2b3a",
+                      border: "1px solid #2b3f4e",
+                      borderRadius: "8px",
+                      color: "#fff",
+                    }}
+                    formatter={(value, name) => [
+                      name === "price" ? `${value} Z` : value,
+                      name === "price" ? "Price" : "Votes",
+                    ]}
+                  />
+                  <Area
+                    type="monotone"
+                    dataKey="price"
+                    stroke="#22c55e"
+                    strokeWidth={2}
+                    fill="url(#priceGradient)"
+                    dot={false}
+                  />
+                  <Line
+                    type="monotone"
+                    dataKey="votes"
+                    stroke="#8b5cf6"
+                    strokeWidth={1.5}
+                    dot={false}
+                    strokeDasharray="5 5"
+                  />
                 </AreaChart>
               </ResponsiveContainer>
             </div>
@@ -462,7 +527,9 @@ function NumberDetail() {
                 <div className="flex-1">
                   <p className="text-gray-500 text-xs">Owned by</p>
                   <p className="text-white font-semibold">{numberData.owner}</p>
-                  <p className="text-gray-600 text-xs">Since {numberData.ownershipHistory?.[0]?.from}</p>
+                  <p className="text-gray-600 text-xs">
+                    Since {numberData.ownershipHistory?.[0]?.from}
+                  </p>
                 </div>
                 {!isOwner && (
                   <button
@@ -483,15 +550,17 @@ function NumberDetail() {
               </button>
             )}
 
-            <div className="flex gap-2">
-              <div className="flex items-center rounded-xl bg-dark-800 border border-dark-600">
+            <div className="grid grid-cols-2 gap-2">
+              <div className="flex justify-center items-center rounded-xl bg-dark-800 border border-dark-600">
                 <button
                   onClick={() => setVoteCount(Math.max(1, voteCount - 1))}
                   className="px-3 py-3 text-gray-400 hover:text-white transition-colors"
                 >
                   -
                 </button>
-                <span className="px-3 text-white font-semibold">{voteCount}</span>
+                <span className="px-3 text-white font-semibold">
+                  {voteCount}
+                </span>
                 <button
                   onClick={() => setVoteCount(voteCount + 1)}
                   className="px-3 py-3 text-gray-400 hover:text-white transition-colors"
@@ -501,10 +570,10 @@ function NumberDetail() {
               </div>
               <button
                 onClick={handleVote}
-                className="px-6 py-3 rounded-xl bg-dark-600 text-white font-semibold hover:bg-dark-500 border border-dark-500 transition-colors flex items-center gap-2"
+                className="px-6 py-3 justify-center rounded-xl bg-dark-600 text-white font-semibold hover:bg-dark-500 border border-dark-500 transition-colors flex items-center gap-2"
               >
                 <FiThumbsUp className="w-5 h-5" />
-                Vote ({voteCount} Z)
+                Vote
               </button>
             </div>
           </div>
@@ -519,8 +588,8 @@ function NumberDetail() {
             onClick={() => setActiveTab(tab)}
             className={`flex-1 px-4 py-2.5 text-sm font-medium capitalize rounded-lg transition-all ${
               activeTab === tab
-                ? 'bg-accent text-dark-900'
-                : 'text-gray-400 hover:text-white hover:bg-dark-600'
+                ? "bg-accent text-dark-900"
+                : "text-gray-400 hover:text-white hover:bg-dark-600"
             }`}
           >
             {tab}
@@ -537,18 +606,63 @@ function NumberDetail() {
           exit={{ opacity: 0, y: -10 }}
           transition={{ duration: 0.2 }}
         >
-          {activeTab === 'overview' && (
+          {activeTab === "overview" && (
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
               {/* Stats Grid */}
               <div className="lg:col-span-2 grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <StatCard icon={FiThumbsUp} label="Total Votes" value={formatVotes(numberData?.votes)} trend={numberData?.trend} color="accent" />
-                <StatCard icon={FiDollarSign} label="Current Price" value={`${numberData?.price} Z`} subValue="Market value" color="gold" />
-                <StatCard icon={FiTarget} label="Win Chance" value={`${winChance.toFixed(2)}%`} subValue="Based on votes" color="purple" />
-                <StatCard icon={FiAward} label="Times Won" value={numberData?.timesWon} subValue={`Last: ${numberData?.lastWon}`} color="emerald" />
-                <StatCard icon={FiActivity} label="Avg Daily Votes" value={numberData?.avgDailyVotes} color="accent" />
-                <StatCard icon={FiZap} label="Peak Votes" value={numberData?.peakVotes} subValue="All time high" color="gold" />
-                <StatCard icon={FiUser} label="Unique Voters" value={numberData?.uniqueVoters} color="purple" />
-                <StatCard icon={FiRepeat} label="Transactions" value={numberData?.totalTransactions} color="emerald" />
+                <StatCard
+                  icon={FiThumbsUp}
+                  label="Total Votes"
+                  value={formatVotes(numberData?.votes)}
+                  trend={numberData?.trend}
+                  color="accent"
+                />
+                <StatCard
+                  icon={FiDollarSign}
+                  label="Current Price"
+                  value={`${numberData?.price} Z`}
+                  subValue="Market value"
+                  color="gold"
+                />
+                <StatCard
+                  icon={FiTarget}
+                  label="Win Chance"
+                  value={`${winChance.toFixed(2)}%`}
+                  subValue="Based on votes"
+                  color="purple"
+                />
+                <StatCard
+                  icon={FiAward}
+                  label="Times Won"
+                  value={numberData?.timesWon}
+                  subValue={`Last: ${numberData?.lastWon}`}
+                  color="emerald"
+                />
+                <StatCard
+                  icon={FiActivity}
+                  label="Avg Daily Votes"
+                  value={numberData?.avgDailyVotes}
+                  color="accent"
+                />
+                <StatCard
+                  icon={FiZap}
+                  label="Peak Votes"
+                  value={numberData?.peakVotes}
+                  subValue="All time high"
+                  color="gold"
+                />
+                <StatCard
+                  icon={FiUser}
+                  label="Unique Voters"
+                  value={numberData?.uniqueVoters}
+                  color="purple"
+                />
+                <StatCard
+                  icon={FiRepeat}
+                  label="Transactions"
+                  value={numberData?.totalTransactions}
+                  color="emerald"
+                />
               </div>
 
               {/* Recent Activity */}
@@ -573,28 +687,40 @@ function NumberDetail() {
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 text-sm">
                   <div>
                     <p className="text-gray-500">Created</p>
-                    <p className="text-white font-medium">{numberData?.createdAt}</p>
+                    <p className="text-white font-medium">
+                      {numberData?.createdAt}
+                    </p>
                   </div>
                   <div>
                     <p className="text-gray-500">Last Won</p>
-                    <p className="text-white font-medium">{numberData?.lastWon}</p>
+                    <p className="text-white font-medium">
+                      {numberData?.lastWon}
+                    </p>
                   </div>
                   <div>
                     <p className="text-gray-500">Global Rank</p>
-                    <p className="text-white font-medium">#{numberData?.rank}</p>
+                    <p className="text-white font-medium">
+                      #{numberData?.rank}
+                    </p>
                   </div>
                   <div>
                     <p className="text-gray-500">Pool Share</p>
-                    <p className="text-accent font-medium">{winChance.toFixed(4)}%</p>
+                    <p className="text-accent font-medium">
+                      {winChance.toFixed(4)}%
+                    </p>
                   </div>
                   <div>
                     <p className="text-gray-500">Total Owners</p>
-                    <p className="text-white font-medium">{numberData?.ownershipHistory?.length || 0}</p>
+                    <p className="text-white font-medium">
+                      {numberData?.ownershipHistory?.length || 0}
+                    </p>
                   </div>
                   <div>
                     <p className="text-gray-500">Status</p>
-                    <p className={`font-medium ${numberData?.owner ? 'text-rose-light' : 'text-emerald-light'}`}>
-                      {numberData?.owner ? 'Owned' : 'Available'}
+                    <p
+                      className={`font-medium ${numberData?.owner ? "text-rose-light" : "text-emerald-light"}`}
+                    >
+                      {numberData?.owner ? "Owned" : "Available"}
                     </p>
                   </div>
                 </div>
@@ -613,11 +739,22 @@ function NumberDetail() {
                       onClick={() => navigate(`/number/${num.number}`)}
                       className="flex items-center justify-between p-2.5 rounded-lg bg-dark-800/50 hover:bg-dark-800 cursor-pointer transition-colors"
                     >
-                      <span className="font-mono text-white text-sm">{num.number.split('').join(' ')}</span>
+                      <span className="font-mono text-white text-sm">
+                        {num.number.split("").join(" ")}
+                      </span>
                       <div className="flex items-center gap-3 text-xs">
-                        <span className="text-gray-400">{formatVotes(num.votes)} votes</span>
-                        <span className={num.trend >= 0 ? 'text-emerald-light' : 'text-rose-light'}>
-                          {num.trend > 0 ? '+' : ''}{num.trend}%
+                        <span className="text-gray-400">
+                          {formatVotes(num.votes)} votes
+                        </span>
+                        <span
+                          className={
+                            num.trend >= 0
+                              ? "text-emerald-light"
+                              : "text-rose-light"
+                          }
+                        >
+                          {num.trend > 0 ? "+" : ""}
+                          {num.trend}%
                         </span>
                       </div>
                     </div>
@@ -627,7 +764,7 @@ function NumberDetail() {
             </div>
           )}
 
-          {activeTab === 'analytics' && (
+          {activeTab === "analytics" && (
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
               {/* Votes by Hour */}
               <div className="rounded-xl bg-dark-700 border border-dark-600 p-4">
@@ -638,10 +775,30 @@ function NumberDetail() {
                 <div className="h-64">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={numberData?.votesByHour}>
-                      <XAxis dataKey="hour" axisLine={false} tickLine={false} tick={{ fill: '#6b7280', fontSize: 10 }} interval={3} />
-                      <YAxis axisLine={false} tickLine={false} tick={{ fill: '#6b7280', fontSize: 10 }} />
-                      <Tooltip contentStyle={{ backgroundColor: '#1d2b3a', border: '1px solid #2b3f4e', borderRadius: '8px' }} />
-                      <Bar dataKey="votes" fill="#22c55e" radius={[4, 4, 0, 0]} />
+                      <XAxis
+                        dataKey="hour"
+                        axisLine={false}
+                        tickLine={false}
+                        tick={{ fill: "#6b7280", fontSize: 10 }}
+                        interval={3}
+                      />
+                      <YAxis
+                        axisLine={false}
+                        tickLine={false}
+                        tick={{ fill: "#6b7280", fontSize: 10 }}
+                      />
+                      <Tooltip
+                        contentStyle={{
+                          backgroundColor: "#1d2b3a",
+                          border: "1px solid #2b3f4e",
+                          borderRadius: "8px",
+                        }}
+                      />
+                      <Bar
+                        dataKey="votes"
+                        fill="#22c55e"
+                        radius={[4, 4, 0, 0]}
+                      />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
@@ -655,18 +812,33 @@ function NumberDetail() {
                 </h3>
                 <div className="grid grid-cols-7 gap-2 mb-4">
                   {numberData?.digits?.map((d, i) => (
-                    <div key={i} className={`p-3 rounded-lg text-center ${d.isHot ? 'bg-accent/20 border border-accent/30' : 'bg-dark-800/50'}`}>
-                      <p className="text-2xl font-mono font-bold text-white">{d.digit}</p>
-                      <p className="text-[10px] text-gray-500">Pos {d.position}</p>
-                      <p className={`text-xs font-medium ${d.isHot ? 'text-accent' : 'text-gray-400'}`}>
-                        {d.isHot ? 'Hot' : 'Cold'}
+                    <div
+                      key={i}
+                      className={`p-3 rounded-lg text-center ${d.isHot ? "bg-accent/20 border border-accent/30" : "bg-dark-800/50"}`}
+                    >
+                      <p className="text-2xl font-mono font-bold text-white">
+                        {d.digit}
+                      </p>
+                      <p className="text-[10px] text-gray-500">
+                        Pos {d.position}
+                      </p>
+                      <p
+                        className={`text-xs font-medium ${d.isHot ? "text-accent" : "text-gray-400"}`}
+                      >
+                        {d.isHot ? "Hot" : "Cold"}
                       </p>
                     </div>
                   ))}
                 </div>
                 <div className="flex items-center justify-center gap-4 text-xs text-gray-500">
-                  <span className="flex items-center gap-1"><span className="w-3 h-3 rounded bg-accent/30"></span> Hot Digit</span>
-                  <span className="flex items-center gap-1"><span className="w-3 h-3 rounded bg-dark-800"></span> Cold Digit</span>
+                  <span className="flex items-center gap-1">
+                    <span className="w-3 h-3 rounded bg-accent/30"></span> Hot
+                    Digit
+                  </span>
+                  <span className="flex items-center gap-1">
+                    <span className="w-3 h-3 rounded bg-dark-800"></span> Cold
+                    Digit
+                  </span>
                 </div>
               </div>
 
@@ -679,24 +851,67 @@ function NumberDetail() {
                 <div className="h-72">
                   <ResponsiveContainer width="100%" height="100%">
                     <LineChart data={numberData?.priceHistory}>
-                      <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{ fill: '#6b7280', fontSize: 10 }} />
-                      <YAxis yAxisId="price" orientation="left" axisLine={false} tickLine={false} tick={{ fill: '#22c55e', fontSize: 10 }} />
-                      <YAxis yAxisId="votes" orientation="right" axisLine={false} tickLine={false} tick={{ fill: '#8b5cf6', fontSize: 10 }} />
-                      <Tooltip contentStyle={{ backgroundColor: '#1d2b3a', border: '1px solid #2b3f4e', borderRadius: '8px' }} />
-                      <Line yAxisId="price" type="monotone" dataKey="price" stroke="#22c55e" strokeWidth={2} dot={false} name="Price (Z)" />
-                      <Line yAxisId="votes" type="monotone" dataKey="votes" stroke="#8b5cf6" strokeWidth={2} dot={false} name="Votes" />
+                      <XAxis
+                        dataKey="date"
+                        axisLine={false}
+                        tickLine={false}
+                        tick={{ fill: "#6b7280", fontSize: 10 }}
+                      />
+                      <YAxis
+                        yAxisId="price"
+                        orientation="left"
+                        axisLine={false}
+                        tickLine={false}
+                        tick={{ fill: "#22c55e", fontSize: 10 }}
+                      />
+                      <YAxis
+                        yAxisId="votes"
+                        orientation="right"
+                        axisLine={false}
+                        tickLine={false}
+                        tick={{ fill: "#8b5cf6", fontSize: 10 }}
+                      />
+                      <Tooltip
+                        contentStyle={{
+                          backgroundColor: "#1d2b3a",
+                          border: "1px solid #2b3f4e",
+                          borderRadius: "8px",
+                        }}
+                      />
+                      <Line
+                        yAxisId="price"
+                        type="monotone"
+                        dataKey="price"
+                        stroke="#22c55e"
+                        strokeWidth={2}
+                        dot={false}
+                        name="Price (Z)"
+                      />
+                      <Line
+                        yAxisId="votes"
+                        type="monotone"
+                        dataKey="votes"
+                        stroke="#8b5cf6"
+                        strokeWidth={2}
+                        dot={false}
+                        name="Votes"
+                      />
                     </LineChart>
                   </ResponsiveContainer>
                 </div>
                 <div className="flex items-center justify-center gap-6 mt-3 text-xs">
-                  <span className="flex items-center gap-2"><span className="w-4 h-0.5 bg-accent"></span> Price</span>
-                  <span className="flex items-center gap-2"><span className="w-4 h-0.5 bg-purple"></span> Votes</span>
+                  <span className="flex items-center gap-2">
+                    <span className="w-4 h-0.5 bg-accent"></span> Price
+                  </span>
+                  <span className="flex items-center gap-2">
+                    <span className="w-4 h-0.5 bg-purple"></span> Votes
+                  </span>
                 </div>
               </div>
             </div>
           )}
 
-          {activeTab === 'history' && (
+          {activeTab === "history" && (
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
               {/* Ownership History */}
               <div className="rounded-xl bg-dark-700 border border-dark-600 p-4">
@@ -706,15 +921,24 @@ function NumberDetail() {
                 </h3>
                 <div className="space-y-3">
                   {numberData?.ownershipHistory?.map((h, i) => (
-                    <div key={i} className="relative pl-6 pb-4 border-l-2 border-dark-600 last:pb-0">
+                    <div
+                      key={i}
+                      className="relative pl-6 pb-4 border-l-2 border-dark-600 last:pb-0"
+                    >
                       <div className="absolute left-[-5px] top-0 w-2 h-2 rounded-full bg-accent"></div>
                       <div className="flex items-start justify-between">
                         <div>
-                          <p className="text-white font-medium">{h.owner || 'Unclaimed'}</p>
-                          <p className="text-gray-500 text-xs">{h.from} - {h.to}</p>
+                          <p className="text-white font-medium">
+                            {h.owner || "Unclaimed"}
+                          </p>
+                          <p className="text-gray-500 text-xs">
+                            {h.from} - {h.to}
+                          </p>
                           <p className="text-gray-600 text-xs">{h.duration}</p>
                         </div>
-                        <span className="text-gold-light text-sm font-medium">{h.price} Z</span>
+                        <span className="text-gold-light text-sm font-medium">
+                          {h.price} Z
+                        </span>
                       </div>
                     </div>
                   ))}
@@ -744,15 +968,50 @@ function NumberDetail() {
                   <ResponsiveContainer width="100%" height="100%">
                     <AreaChart data={numberData?.voteHistory}>
                       <defs>
-                        <linearGradient id="voteGradient" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="5%" stopColor="#8b5cf6" stopOpacity={0.3} />
-                          <stop offset="95%" stopColor="#8b5cf6" stopOpacity={0} />
+                        <linearGradient
+                          id="voteGradient"
+                          x1="0"
+                          y1="0"
+                          x2="0"
+                          y2="1"
+                        >
+                          <stop
+                            offset="5%"
+                            stopColor="#8b5cf6"
+                            stopOpacity={0.3}
+                          />
+                          <stop
+                            offset="95%"
+                            stopColor="#8b5cf6"
+                            stopOpacity={0}
+                          />
                         </linearGradient>
                       </defs>
-                      <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{ fill: '#6b7280', fontSize: 10 }} />
-                      <YAxis axisLine={false} tickLine={false} tick={{ fill: '#6b7280', fontSize: 10 }} />
-                      <Tooltip contentStyle={{ backgroundColor: '#1d2b3a', border: '1px solid #2b3f4e', borderRadius: '8px' }} />
-                      <Area type="monotone" dataKey="votes" stroke="#8b5cf6" strokeWidth={2} fill="url(#voteGradient)" />
+                      <XAxis
+                        dataKey="date"
+                        axisLine={false}
+                        tickLine={false}
+                        tick={{ fill: "#6b7280", fontSize: 10 }}
+                      />
+                      <YAxis
+                        axisLine={false}
+                        tickLine={false}
+                        tick={{ fill: "#6b7280", fontSize: 10 }}
+                      />
+                      <Tooltip
+                        contentStyle={{
+                          backgroundColor: "#1d2b3a",
+                          border: "1px solid #2b3f4e",
+                          borderRadius: "8px",
+                        }}
+                      />
+                      <Area
+                        type="monotone"
+                        dataKey="votes"
+                        stroke="#8b5cf6"
+                        strokeWidth={2}
+                        fill="url(#voteGradient)"
+                      />
                     </AreaChart>
                   </ResponsiveContainer>
                 </div>
@@ -760,7 +1019,7 @@ function NumberDetail() {
             </div>
           )}
 
-          {activeTab === 'offers' && (
+          {activeTab === "offers" && (
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
               {/* Pending Offers */}
               <div className="rounded-xl bg-dark-700 border border-dark-600 p-4">
@@ -771,18 +1030,27 @@ function NumberDetail() {
                 {pendingOffers.length > 0 ? (
                   <div className="space-y-3">
                     {pendingOffers.map((offer) => (
-                      <div key={offer.id} className="flex items-center justify-between p-3 rounded-lg bg-dark-800/50 border border-dark-600/50">
+                      <div
+                        key={offer.id}
+                        className="flex items-center justify-between p-3 rounded-lg bg-dark-800/50 border border-dark-600/50"
+                      >
                         <div className="flex items-center gap-3">
                           <div className="w-10 h-10 rounded-full bg-purple/20 flex items-center justify-center">
                             <FiUser className="w-5 h-5 text-purple-light" />
                           </div>
                           <div>
-                            <p className="text-white font-medium">{offer.from}</p>
-                            <p className="text-gray-500 text-xs">Expires in {offer.expires}</p>
+                            <p className="text-white font-medium">
+                              {offer.from}
+                            </p>
+                            <p className="text-gray-500 text-xs">
+                              Expires in {offer.expires}
+                            </p>
                           </div>
                         </div>
                         <div className="text-right">
-                          <p className="text-gold-light font-bold">{offer.amount} Z</p>
+                          <p className="text-gold-light font-bold">
+                            {offer.amount} Z
+                          </p>
                           {isOwner && (
                             <div className="flex gap-1 mt-1">
                               <button
@@ -819,7 +1087,9 @@ function NumberDetail() {
                 {numberData?.owner && !isOwner ? (
                   <div className="space-y-4">
                     <div>
-                      <label className="block text-sm text-gray-400 mb-2">Offer Amount (Zynk)</label>
+                      <label className="block text-sm text-gray-400 mb-2">
+                        Offer Amount (Zynk)
+                      </label>
                       <input
                         type="number"
                         value={offerAmount}
@@ -834,7 +1104,9 @@ function NumberDetail() {
                     </div>
                     <div className="flex items-center justify-between text-sm text-gray-500">
                       <span>Suggested Offer</span>
-                      <span className="text-accent">{Math.round((numberData?.price || 10) * 1.2)} Z (+20%)</span>
+                      <span className="text-accent">
+                        {Math.round((numberData?.price || 10) * 1.2)} Z (+20%)
+                      </span>
                     </div>
                     <button
                       onClick={handleOffer}
@@ -846,14 +1118,22 @@ function NumberDetail() {
                 ) : numberData?.owner && isOwner ? (
                   <div className="text-center py-8">
                     <FiShield className="w-12 h-12 text-accent mx-auto mb-3" />
-                    <p className="text-white font-medium">You own this number</p>
-                    <p className="text-gray-500 text-sm">Manage offers from the pending list</p>
+                    <p className="text-white font-medium">
+                      You own this number
+                    </p>
+                    <p className="text-gray-500 text-sm">
+                      Manage offers from the pending list
+                    </p>
                   </div>
                 ) : (
                   <div className="text-center py-8">
                     <GiTwoCoins className="w-12 h-12 text-gold-light mx-auto mb-3" />
-                    <p className="text-white font-medium">This number is available</p>
-                    <p className="text-gray-500 text-sm mb-4">Buy it directly instead of making an offer</p>
+                    <p className="text-white font-medium">
+                      This number is available
+                    </p>
+                    <p className="text-gray-500 text-sm mb-4">
+                      Buy it directly instead of making an offer
+                    </p>
                     <button
                       onClick={handleBuy}
                       className="px-6 py-2.5 rounded-lg bg-accent text-dark-900 font-semibold hover:bg-accent-400 transition-colors"
@@ -884,10 +1164,16 @@ function NumberDetail() {
           >
             <h3 className="text-white font-bold text-xl mb-2">Make an Offer</h3>
             <p className="text-gray-400 text-sm mb-6">
-              Offer to buy <span className="text-white font-mono">{formatNumber(number)}</span> from {numberData?.owner}
+              Offer to buy{" "}
+              <span className="text-white font-mono">
+                {formatNumber(number)}
+              </span>{" "}
+              from {numberData?.owner}
             </p>
             <div className="mb-4">
-              <label className="block text-sm text-gray-400 mb-2">Offer Amount (Zynk)</label>
+              <label className="block text-sm text-gray-400 mb-2">
+                Offer Amount (Zynk)
+              </label>
               <input
                 type="number"
                 value={offerAmount}
@@ -898,7 +1184,9 @@ function NumberDetail() {
             </div>
             <div className="flex items-center justify-between text-sm mb-6 p-3 rounded-lg bg-dark-800/50">
               <span className="text-gray-500">Current market price</span>
-              <span className="text-gold-light font-semibold">{numberData?.price} Z</span>
+              <span className="text-gold-light font-semibold">
+                {numberData?.price} Z
+              </span>
             </div>
             <div className="flex gap-3">
               <button

@@ -49,7 +49,7 @@ function Layout() {
 
   return (
     <div className="min-h-screen w-full bg-dark-500">
-      <div className="max-w-[1400px] mx-auto bg-dark-500 min-h-screen relative">
+      <div className="max-w-[1500px] mx-auto bg-dark-500 min-h-screen relative">
         {/* Overlay */}
         <AnimatePresence>
           {sidebarOpen && (
@@ -219,7 +219,7 @@ function Layout() {
               </motion.button>
 
               <Link to="/" className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-accent to-accent-600 flex items-center justify-center shadow-glow-sm">
+                <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-accent to-accent-500 flex items-center justify-center shadow-glow-sm">
                   <GiTwoCoins className="w-5 h-5 text-dark-900" />
                 </div>
                 <div className="hidden sm:block">
@@ -273,7 +273,7 @@ function Layout() {
         </header>
 
         {/* Page Content */}
-        <main className="p-2 sm:px-0 sm:py-4 min-h-[calc(100vh-4rem)]">
+        <main className="px-2 py-4 sm:p-4 min-h-[calc(100vh-4rem)]">
           <Outlet />
           <div className="h-36"></div>
         </main>

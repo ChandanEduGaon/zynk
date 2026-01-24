@@ -2,8 +2,6 @@ import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   FiSearch,
-  FiTrendingUp,
-  FiClock,
   FiZap,
   FiAward,
   FiUsers,
@@ -12,7 +10,12 @@ import {
 } from "react-icons/fi";
 import { GiTwoCoins, GiTrophy, GiPodium } from "react-icons/gi";
 import LootCard from "../components/LootCard";
-import { getNumbers, getCurrentDraw, getPrizePool, getRecentWinners } from "../services/api";
+import {
+  getNumbers,
+  getCurrentDraw,
+  getPrizePool,
+  getRecentWinners,
+} from "../services/api";
 import socketService from "../services/socket";
 import useStore from "../store/useStore";
 import { useCurrency } from "../contexts/CurrencyContext";
@@ -46,10 +49,10 @@ function formatTimeAgo(dateString) {
   const diffHours = Math.floor(diffMs / 3600000);
   const diffDays = Math.floor(diffMs / 86400000);
 
-  if (diffMins < 1) return 'Just now';
-  if (diffMins < 60) return `${diffMins} min${diffMins > 1 ? 's' : ''} ago`;
-  if (diffHours < 24) return `${diffHours} hour${diffHours > 1 ? 's' : ''} ago`;
-  if (diffDays === 1) return 'Yesterday';
+  if (diffMins < 1) return "Just now";
+  if (diffMins < 60) return `${diffMins} min${diffMins > 1 ? "s" : ""} ago`;
+  if (diffHours < 24) return `${diffHours} hour${diffHours > 1 ? "s" : ""} ago`;
+  if (diffDays === 1) return "Yesterday";
   if (diffDays < 7) return `${diffDays} days ago`;
   return date.toLocaleDateString();
 }
@@ -57,8 +60,20 @@ function formatTimeAgo(dateString) {
 // Prize tier configuration
 // Exact match (7 digits): 40%, Near matches (6 digits): share 10%
 const PRIZE_TIERS = [
-  { digits: 7, name: 'Exact Match', percentage: 80, color: 'gold', description: 'All 7 digits match' },
-  { digits: 6, name: 'Near Match', percentage: 10, color: 'purple', description: 'First 6 digits match (shared)' },
+  {
+    digits: 7,
+    name: "Exact Match",
+    percentage: 80,
+    color: "gold",
+    description: "All 7 digits match",
+  },
+  {
+    digits: 6,
+    name: "Near Match",
+    percentage: 10,
+    color: "purple",
+    description: "First 6 digits match (shared)",
+  },
 ];
 
 function Home() {
@@ -92,8 +107,8 @@ function Home() {
       setShowStickyBar(scrollY > 280);
     };
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   // Calculate revealed digits based on current time
@@ -161,12 +176,13 @@ function Home() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const [numbersRes, drawRes, prizePoolRes, winnersRes] = await Promise.all([
-          getNumbers(100),
-          getCurrentDraw(),
-          getPrizePool(),
-          getRecentWinners(10),
-        ]);
+        const [numbersRes, drawRes, prizePoolRes, winnersRes] =
+          await Promise.all([
+            getNumbers(100),
+            getCurrentDraw(),
+            getPrizePool(),
+            getRecentWinners(10),
+          ]);
         setNumbers(numbersRes.data.data || []);
         setDraw(drawRes.data.data);
 
@@ -177,15 +193,15 @@ function Home() {
         setPrizePool({
           total: poolData.totalPool || 0,
           participants: poolData.participants || 0,
-          lastWinners: winnersData.map(w => ({
+          lastWinners: winnersData.map((w) => ({
             id: w.id,
             username: w.username,
             number: w.number,
             prize: w.prize,
             matchedDigits: w.matchedDigits,
             time: formatTimeAgo(w.createdAt),
-            isJackpot: w.isJackpot
-          }))
+            isJackpot: w.isJackpot,
+          })),
         });
       } catch (error) {
         console.error("Failed to fetch data:", error);
@@ -264,8 +280,8 @@ function Home() {
     const unsubVote = socketService.onNumberVote((data) => {
       setNumbers((prev) =>
         prev.map((n) =>
-          n.number === data.number ? { ...n, votes: data.totalVotes } : n
-        )
+          n.number === data.number ? { ...n, votes: data.totalVotes } : n,
+        ),
       );
     });
 
@@ -317,7 +333,7 @@ function Home() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       {/* Sticky Number Display Bar */}
       <AnimatePresence>
         {showStickyBar && (
@@ -326,7 +342,7 @@ function Home() {
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: -100, opacity: 0 }}
             transition={{ type: "spring", stiffness: 300, damping: 30 }}
-            className="fixed top-0 left-0 right-0 z-50 bg-dark-800/95 backdrop-blur-lg border-b border-dark-600 shadow-lg"
+            className="fixed top-0 left-0 right-0 z-50 bg-dark-400/20 backdrop-blur-lg border-b border-dark-600 shadow-lg"
           >
             <div className="max-w-7xl mx-auto px-4 py-3">
               <div className="flex justify-between items-center gap-4">
@@ -341,42 +357,50 @@ function Home() {
                     )}
                   </div>
                   <div className="hidden sm:block">
-                    <p className="text-white font-semibold text-sm">Today's Draw</p>
+                    <p className="text-white font-semibold text-sm">
+                      Today's Draw
+                    </p>
                     <p className="text-gray-500 text-xs">
-                      {Math.max(revealState.revealedDigits, draw?.revealedDigits || 0)} of {TOTAL_DIGITS} digits
+                      {Math.max(
+                        revealState.revealedDigits,
+                        draw?.revealedDigits || 0,
+                      )}{" "}
+                      of {TOTAL_DIGITS} digits
                     </p>
                   </div>
                 </div>
 
                 {/* Center: Number Display */}
                 <div className="flex items-center gap-1.5">
-                  {(draw?.revealedNumber || "XXXXXXX").split("").map((digit, index) => {
-                    const actualRevealed = Math.max(revealState.revealedDigits, draw?.revealedDigits || 0);
-                    const isRevealed = index < actualRevealed;
-                    return (
-                      <div
-                        key={index}
-                        className={`w-8 h-9 sm:w-10 sm:h-12 rounded-lg flex items-center justify-center font-mono font-bold text-lg sm:text-xl ${
-                          isRevealed
-                            ? "bg-accent/20 text-accent border border-accent/30"
-                            : "bg-dark-700 text-gray-600 border border-dark-600"
-                        }`}
-                      >
-                        {isRevealed ? digit : "X"}
-                      </div>
-                    );
-                  })}
+                  {(draw?.revealedNumber || "XXXXXXX")
+                    .split("")
+                    .map((digit, index) => {
+                      const actualRevealed = Math.max(
+                        revealState.revealedDigits,
+                        draw?.revealedDigits || 0,
+                      );
+                      const isRevealed = index < actualRevealed;
+                      return (
+                        <div
+                          key={index}
+                          className={`w-8 h-9 sm:w-10 sm:h-12 rounded-lg flex items-center justify-center font-mono font-bold text-lg sm:text-xl ${
+                            isRevealed
+                              ? "bg-accent/20 text-accent border border-accent/30"
+                              : "bg-dark-700 text-gray-600 border border-dark-600"
+                          }`}
+                        >
+                          {isRevealed ? digit : "X"}
+                        </div>
+                      );
+                    })}
                 </div>
-
-                
               </div>
               {/* Countdown or Status */}
               <div className="flex items-center justify-between mt-2">
                 <span className="text-xs text-gray-500">
                   {revealState.isComplete
                     ? "Draw Complete"
-                    : `${getOrdinal(Math.max(revealState.revealedDigits, draw?.revealedDigits || 0) + 1)} digit in`
-                  }
+                    : `${getOrdinal(Math.max(revealState.revealedDigits, draw?.revealedDigits || 0) + 1)} digit in`}
                 </span>
                 {revealState.isComplete ? (
                   <span className="px-3 py-1 rounded-full bg-accent/20 text-accent text-xs font-semibold flex items-center gap-1">
@@ -396,25 +420,35 @@ function Home() {
                             <>
                               <div className="flex flex-col items-center">
                                 <span className="bg-dark-600 px-2 py-1 rounded text-white font-mono text-sm font-bold min-w-[28px] text-center">
-                                  {String(hrs).padStart(2, '0')}
+                                  {String(hrs).padStart(2, "0")}
                                 </span>
-                                <span className="text-[10px] text-gray-600 mt-0.5">HR</span>
+                                <span className="text-[10px] text-gray-600 mt-0.5">
+                                  HR
+                                </span>
                               </div>
-                              <span className="text-gray-500 font-bold pb-3">:</span>
+                              <span className="text-gray-500 font-bold pb-3">
+                                :
+                              </span>
                             </>
                           )}
                           <div className="flex flex-col items-center">
                             <span className="bg-dark-600 px-2 py-1 rounded text-white font-mono text-sm font-bold min-w-[28px] text-center">
-                              {String(mins).padStart(2, '0')}
+                              {String(mins).padStart(2, "0")}
                             </span>
-                            <span className="text-[10px] text-gray-600 mt-0.5">MIN</span>
+                            <span className="text-[10px] text-gray-600 mt-0.5">
+                              MIN
+                            </span>
                           </div>
-                          <span className="text-gray-500 font-bold pb-3">:</span>
+                          <span className="text-gray-500 font-bold pb-3">
+                            :
+                          </span>
                           <div className="flex flex-col items-center">
                             <span className="bg-accent/20 text-accent px-2 py-1 rounded font-mono text-sm font-bold min-w-[28px] text-center">
-                              {String(secs).padStart(2, '0')}
+                              {String(secs).padStart(2, "0")}
                             </span>
-                            <span className="text-[10px] text-gray-600 mt-0.5">SEC</span>
+                            <span className="text-[10px] text-gray-600 mt-0.5">
+                              SEC
+                            </span>
                           </div>
                         </>
                       );
@@ -431,7 +465,12 @@ function Home() {
                     initial={{ width: 0 }}
                     animate={{
                       width: `${Math.round(
-                        (Math.max(revealState.revealedDigits, draw?.revealedDigits || 0) / TOTAL_DIGITS) * 100
+                        (Math.max(
+                          revealState.revealedDigits,
+                          draw?.revealedDigits || 0,
+                        ) /
+                          TOTAL_DIGITS) *
+                          100,
                       )}%`,
                     }}
                     transition={{ duration: 0.5, ease: "easeOut" }}
@@ -458,7 +497,7 @@ function Home() {
         <div className="relative rounded-lg p-6 sm:p-8">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             {/* Left: Draw Info */}
-            <div className="space-y-4">
+            <div className="space-y-3">
               <div className="flex items-center gap-3">
                 <div className="relative">
                   <div className="w-12 h-12 rounded-lg bg-accent/20 flex items-center justify-center">
@@ -478,7 +517,7 @@ function Home() {
                     )}
                     {Math.max(
                       revealState.revealedDigits,
-                      draw?.revealedDigits || 0
+                      draw?.revealedDigits || 0,
                     )}{" "}
                     of {TOTAL_DIGITS} digits revealed
                   </p>
@@ -487,7 +526,7 @@ function Home() {
 
               {/* Countdown */}
               <div className="flex items-center gap-3">
-                <FiClock className="w-4 h-4 text-gray-500" />
+                {/* <FiClock className="w-4 h-4 text-gray-500" /> */}
                 {revealState.isComplete ? (
                   <span className="badge badge-success">
                     <FiAward className="w-3 h-3 mr-1" />
@@ -505,10 +544,7 @@ function Home() {
                       />
                     </div>
                     <div className="flex items-center gap-2 text-xs text-gray-500">
-                      <span>{getOrdinal(Math.max(revealState.revealedDigits, draw?.revealedDigits || 0) + 1)} digit reveals in</span>
-                      <span className="text-accent font-medium">
-                        {formatSeconds(revealState.nextRevealIn)}
-                      </span>
+                      <span>Starts digit reveals at 3:00 PM, full reveal at 9:00 PM</span>
                     </div>
                   </div>
                 ) : (
@@ -521,17 +557,6 @@ function Home() {
                   </div>
                 )}
               </div>
-
-              {/* Time until complete */}
-              {!revealState.isComplete &&
-                revealState.status === "revealing" && (
-                  <div className="flex items-center gap-2 text-xs text-gray-500">
-                    <span>Full reveal at 9:00 PM</span>
-                    <span className="text-accent">
-                      ({formatSeconds(revealState.timeUntilComplete)} remaining)
-                    </span>
-                  </div>
-                )}
             </div>
 
             {/* Right: Number Display */}
@@ -540,7 +565,7 @@ function Home() {
                 number={getRevealedNumber()}
                 revealedDigits={Math.max(
                   revealState.revealedDigits,
-                  draw?.revealedDigits || 0
+                  draw?.revealedDigits || 0,
                 )}
               />
 
@@ -549,10 +574,10 @@ function Home() {
                 {(() => {
                   const actualRevealed = Math.max(
                     revealState.revealedDigits,
-                    draw?.revealedDigits || 0
+                    draw?.revealedDigits || 0,
                   );
                   const progress = Math.round(
-                    (actualRevealed / TOTAL_DIGITS) * 100
+                    (actualRevealed / TOTAL_DIGITS) * 100,
                   );
                   return (
                     <>
@@ -592,9 +617,11 @@ function Home() {
             </div>
             <div>
               <p className="text-gray-400 text-sm">Current Prize Pool</p>
-              <p className="text-3xl font-bold text-gold-light">{prizePool.total.toLocaleString()} Z</p>
+              <p className="text-3xl font-bold text-gold-light">
+                {prizePool.total.toLocaleString()} Z
+              </p>
               {/* Show in user's local currency */}
-              {selectedCurrency.code !== 'ZYNK' && (
+              {selectedCurrency.code !== "ZYNK" && (
                 <p className="text-gray-400 text-sm">
                   {fmtAmount(prizePool.total)}
                 </p>
@@ -608,36 +635,53 @@ function Home() {
                 <FiUsers className="w-4 h-4 text-accent" />
                 <span className="text-gray-500 text-xs">Participants</span>
               </div>
-              <p className="text-white font-bold text-lg">{prizePool.participants.toLocaleString()}</p>
+              <p className="text-white font-bold text-lg">
+                {prizePool.participants.toLocaleString()}
+              </p>
             </div>
             <div className="p-3 rounded-lg bg-dark-800/50">
               <div className="flex items-center gap-2 mb-1">
                 <FiDollarSign className="w-4 h-4 text-emerald-light" />
                 <span className="text-gray-500 text-xs">Avg Prize</span>
               </div>
-              <p className="text-white font-bold text-lg">{Math.round(prizePool.total / 10)} Z</p>
+              <p className="text-white font-bold text-lg">
+                {Math.round(prizePool.total / 10)} Z
+              </p>
             </div>
           </div>
 
           {/* Prize Tiers */}
           <div className="space-y-2">
-            <p className="text-gray-500 text-xs font-medium mb-2">Prize Distribution</p>
+            <p className="text-gray-500 text-xs font-medium mb-2">
+              Prize Distribution
+            </p>
             {PRIZE_TIERS.map((tier) => (
-              <div key={tier.digits} className="flex items-center justify-between text-sm">
+              <div
+                key={tier.digits}
+                className="flex items-center justify-between text-sm"
+              >
                 <div className="flex items-center gap-2">
-                  <span className={`w-2 h-2 rounded-full ${
-                    tier.color === 'gold' ? 'bg-gold' :
-                    tier.color === 'purple' ? 'bg-purple' :
-                    tier.color === 'accent' ? 'bg-accent' :
-                    tier.color === 'emerald' ? 'bg-emerald' : 'bg-slate'
-                  }`} />
+                  <span
+                    className={`w-2 h-2 rounded-full ${
+                      tier.color === "gold"
+                        ? "bg-gold"
+                        : tier.color === "purple"
+                          ? "bg-purple"
+                          : tier.color === "accent"
+                            ? "bg-accent"
+                            : tier.color === "emerald"
+                              ? "bg-emerald"
+                              : "bg-slate"
+                    }`}
+                  />
                   <span className="text-gray-400">{tier.name}</span>
                 </div>
-                <span className="text-white font-medium">{tier.percentage}%</span>
+                <span className="text-white font-medium">
+                  {tier.percentage}%
+                </span>
               </div>
             ))}
           </div>
-
         </div>
 
         {/* Recent Winners */}
@@ -649,7 +693,9 @@ function Home() {
               </div>
               <div>
                 <h3 className="text-white font-semibold">Recent Winners</h3>
-                <p className="text-gray-500 text-xs">Latest prize distributions</p>
+                <p className="text-gray-500 text-xs">
+                  Latest prize distributions
+                </p>
               </div>
             </div>
             <button className="flex items-center gap-1 text-accent text-sm hover:text-accent-400 transition-colors">
@@ -667,25 +713,33 @@ function Home() {
                   transition={{ delay: index * 0.1 }}
                   className={`flex items-center justify-between p-3 rounded-lg ${
                     winner.isJackpot
-                      ? 'bg-gradient-to-r from-gold/10 to-dark-800/50 border border-gold/20'
-                      : 'bg-dark-800/50'
+                      ? "bg-gradient-to-r from-gold/10 to-dark-800/50 border border-gold/20"
+                      : "bg-dark-800/50"
                   }`}
                 >
                   <div className="flex items-center gap-3">
-                    <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
-                      winner.isJackpot
-                        ? 'bg-gold/20'
-                        : index === 0 ? 'bg-accent/20' : 'bg-dark-600'
-                    }`}>
+                    <div
+                      className={`w-10 h-10 rounded-full flex items-center justify-center ${
+                        winner.isJackpot
+                          ? "bg-gold/20"
+                          : index === 0
+                            ? "bg-accent/20"
+                            : "bg-dark-600"
+                      }`}
+                    >
                       {winner.isJackpot ? (
                         <GiTrophy className="w-5 h-5 text-gold-light" />
                       ) : (
-                        <span className="text-sm font-bold text-gray-400">#{index + 1}</span>
+                        <span className="text-sm font-bold text-gray-400">
+                          #{index + 1}
+                        </span>
                       )}
                     </div>
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="text-white font-medium">{winner.username}</span>
+                        <span className="text-white font-medium">
+                          {winner.username}
+                        </span>
                         {winner.isJackpot && (
                           <span className="px-2 py-0.5 rounded-full bg-gold/20 text-gold-light text-[10px] font-bold">
                             JACKPOT
@@ -693,14 +747,20 @@ function Home() {
                         )}
                       </div>
                       <div className="flex items-center gap-2 text-xs">
-                        <span className="font-mono text-gray-500">{winner.number}</span>
+                        <span className="font-mono text-gray-500">
+                          {winner.number}
+                        </span>
                         <span className="text-gray-600">•</span>
-                        <span className="text-gray-500">{winner.matchedDigits} digits matched</span>
+                        <span className="text-gray-500">
+                          {winner.matchedDigits} digits matched
+                        </span>
                       </div>
                     </div>
                   </div>
                   <div className="text-right">
-                    <p className={`font-bold ${winner.isJackpot ? 'text-gold-light text-lg' : 'text-white'}`}>
+                    <p
+                      className={`font-bold ${winner.isJackpot ? "text-gold-light text-lg" : "text-white"}`}
+                    >
                       +{winner.prize.toLocaleString()} Z
                     </p>
                     <p className="text-gray-600 text-xs">{winner.time}</p>
@@ -708,7 +768,7 @@ function Home() {
                 </motion.div>
               ))
             ) : (
-              <div className="text-center py-8">
+              <div className="text-center py-4">
                 <GiTrophy className="w-12 h-12 text-gray-600 mx-auto mb-3" />
                 <p className="text-gray-500">No winners yet</p>
                 <p className="text-gray-600 text-sm">Be the first to win!</p>
@@ -717,14 +777,16 @@ function Home() {
           </div>
 
           {/* Jackpot Highlight - show if there's a recent jackpot winner */}
-          {prizePool.lastWinners.some(w => w.isJackpot) && (
+          {prizePool.lastWinners.some((w) => w.isJackpot) && (
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               className="mt-4 p-4 rounded-xl bg-gradient-to-r from-gold/20 via-gold/10 to-transparent border border-gold/30"
             >
               {(() => {
-                const jackpotWinner = prizePool.lastWinners.find(w => w.isJackpot);
+                const jackpotWinner = prizePool.lastWinners.find(
+                  (w) => w.isJackpot,
+                );
                 return (
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
@@ -732,13 +794,21 @@ function Home() {
                         <GiTrophy className="w-6 h-6 text-gold-light" />
                       </div>
                       <div>
-                        <p className="text-gold-light font-bold">Jackpot Winner!</p>
-                        <p className="text-gray-400 text-sm">Congratulations to {jackpotWinner.username}</p>
+                        <p className="text-gold-light font-bold">
+                          Jackpot Winner!
+                        </p>
+                        <p className="text-gray-400 text-sm">
+                          Congratulations to {jackpotWinner.username}
+                        </p>
                       </div>
                     </div>
                     <div className="text-right">
-                      <p className="text-2xl font-bold text-gold-light">{jackpotWinner.prize.toLocaleString()} Z</p>
-                      <p className="text-gray-500 text-xs">7/7 digits matched</p>
+                      <p className="text-2xl font-bold text-gold-light">
+                        {jackpotWinner.prize.toLocaleString()} Z
+                      </p>
+                      <p className="text-gray-500 text-xs">
+                        7/7 digits matched
+                      </p>
                     </div>
                   </div>
                 );
@@ -821,7 +891,16 @@ function Home() {
 function getOrdinal(n) {
   const TOTAL_DIGITS = 7;
   if (n >= TOTAL_DIGITS) return "Last";
-  const ordinals = ["", "First", "Second", "Third", "Fourth", "Fifth", "Sixth", "Seventh"];
+  const ordinals = [
+    "",
+    "First",
+    "Second",
+    "Third",
+    "Fourth",
+    "Fifth",
+    "Sixth",
+    "Seventh",
+  ];
   return ordinals[n] || `${n}th`;
 }
 

@@ -158,7 +158,7 @@ function Profile() {
   ].filter((d) => d.value > 0);
 
   return (
-    <div className="mx-auto space-y-6">
+    <div className="mx-auto space-y-4">
       {/* Header with Currency Selector */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
